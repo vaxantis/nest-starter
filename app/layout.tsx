@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={GeistSans.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={GeistSans.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#content"
-          className="sr-only z-10 rounded-control bg-brand px-5 py-3 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+          className="sr-only z-20 rounded-control bg-white px-5 py-3 text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

@@ -13,21 +13,23 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          padding: 80,
+          paddingTop: 130,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#EEF3FF",
-          color: "#0F0F11",
+          alignItems: "center",
+          background: "#2E62F0",
+          color: "white",
         }}
       >
-        <svg width="140" height="140" viewBox="0 0 100 100">
-          <path fill="#2E62F0" d="M0 0A100 100 0 0 1 100 100A100 100 0 0 1 0 0Z" />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 92, letterSpacing: "-0.04em" }}>{site.name}</div>
-          <div style={{ marginTop: 16, fontSize: 36, color: "#52525B" }}>{site.description}</div>
+        <div style={{ fontSize: 108, letterSpacing: "-0.04em" }}>{site.name}</div>
+        <div style={{ marginTop: 20, width: 800, justifyContent: "center", textAlign: "center", fontSize: 34 }}>
+          {site.description}
         </div>
+        <svg width="1200" height="170" viewBox="0 0 1200 170" style={{ position: "absolute", bottom: 0, left: 0 }}>
+          {[60, 230, 410, 600, 800, 980, 1150].map((x, index) => (
+            <circle key={x} cx={x} cy={170} r={index % 2 ? 150 : 115} fill="white" />
+          ))}
+        </svg>
       </div>
     ),
     size

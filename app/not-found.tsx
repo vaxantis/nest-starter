@@ -1,13 +1,14 @@
 import { ButtonLink } from "@/components/button-link";
+import { PageTop } from "@/components/page-top";
 
 export default function NotFound() {
   return (
-    <section className="wrap pt-10 md:pt-16">
-      <h1 className="title-xl">Page not found</h1>
-      <p className="lede mt-6">It may have moved, or the link has a typo.</p>
+    <PageTop title="Lost in the clouds" intro="This page doesn’t exist. It may have moved, or the link has a typo.">
       <div className="mt-8">
-        <ButtonLink href="/">Go to the home page</ButtonLink>
+        <ButtonLink href="/" look="sky">
+          Go to the home page
+        </ButtonLink>
       </div>
-    </section>
+    </PageTop>
   );
 }
