@@ -7,13 +7,9 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 
-# local data (embedded database, uploads)
-.data/
-
 # secrets
 .env
 .env.*
-!.env.example
 
 # tools
 .vercel/
