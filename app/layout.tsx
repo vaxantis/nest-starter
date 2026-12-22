@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" style={{ "--accent": site.accent } as React.CSSProperties} className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#content"
-          className="sr-only z-20 rounded-control bg-white px-5 py-3 text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+          className="sr-only z-30 rounded-md bg-ink px-5 py-3 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
         <Header />
-        <main id="content" className="flex-1">
+        <main id="content" className="frame w-full flex-1">
           {children}
         </main>
         <Footer />

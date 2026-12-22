@@ -1,14 +1,16 @@
-import { ButtonLink } from "@/components/button-link";
+import Link from "next/link";
+import { Cover } from "@/components/cover";
 import { PageTop } from "@/components/page-top";
 
 export default function NotFound() {
   return (
-    <PageTop title="Lost in the clouds" intro="This page doesn’t exist. It may have moved, or the link has a typo.">
-      <div className="mt-8">
-        <ButtonLink href="/" look="sky">
+    <>
+      <PageTop title="This page doesn’t exist" intro="It may have moved, or the link has a typo.">
+        <Link href="/" className="button button-ink mt-8">
           Go to the home page
-        </ButtonLink>
-      </div>
-    </PageTop>
+        </Link>
+      </PageTop>
+      <Cover word="404" look="accent" className="h-[46vw] max-h-[30rem]" />
+    </>
   );
 }

@@ -1,17 +1,12 @@
-import { Clouds, Sky } from "./sky";
-
 type PageTopProps = { title: string; intro: string; children?: React.ReactNode };
 
-/** The top of every page: a title and a line of text in the sky. */
+/** The title at the top of a page. */
 export function PageTop({ title, intro, children }: PageTopProps) {
   return (
-    <Sky>
-      <Clouds />
-      <div className="wrap pb-10 pt-36 md:pb-14 md:pt-44">
-        <h1 className="title-xl mx-auto max-w-[16ch]">{title}</h1>
-        <p className="mx-auto mt-6 max-w-[36rem] text-balance text-lg leading-relaxed md:text-xl md:leading-relaxed">{intro}</p>
-        {children}
-      </div>
-    </Sky>
+    <section className="border-b border-line px-5 py-20 text-center md:px-8 md:py-28">
+      <h1 className="title-xl mx-auto max-w-[14ch]">{title}</h1>
+      <p className="mx-auto mt-6 max-w-[34rem] text-balance text-lg text-muted md:text-xl">{intro}</p>
+      {children}
+    </section>
   );
 }

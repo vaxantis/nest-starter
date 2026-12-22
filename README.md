@@ -19,16 +19,15 @@ Open http://localhost:3000.
 
 ## Make it yours
 
-- **Words, name and contact details:** `site.ts`.
+- **Name, words, colour and contact details:** `site.ts`. The colour is `accent`. Text on top of
+  it is black, so pick something light or vivid.
 - **Projects and articles:** `content/work.ts` and `content/journal.ts`. Copy a block to add
   one, and its page appears by itself.
-- **Colours:** try them with the picker on the home page, copy your favourite and paste it
-  over the same four lines in `app/globals.css`. Remove the picker from `app/page.tsx` before
-  you launch.
-- **Logo:** `components/header.tsx`, and `app/icon.svg` for the browser tab. The picture for
-  shared links, `app/opengraph-image.tsx`, has its own copy of the colours.
-- **Artwork:** `<Mosaic seed={5} … />`. Another number gives another picture. Replace it with
-  your own photos whenever you like.
+- **Home page:** it presents this starter. Change its words in `site.ts`, and take out the parts
+  you don't need, such as the editor, in `app/page.tsx`.
+- **Logo:** `components/header.tsx`, and `app/icon.tsx` for the browser tab.
+- **Covers:** the big words that stand in for photos come from `components/cover.tsx`. Replace
+  them with your own photos whenever you like.
 - **Contact form:** it opens the visitor's own email app with the message filled in, so there
   is no server to set up.
 
@@ -36,3 +35,7 @@ Open http://localhost:3000.
 
 Import the repository on [Vercel](https://vercel.com/new) and press Deploy. There is nothing
 to configure. Hosting somewhere else? Set `url` in `site.ts`.
+
+## License
+
+[MIT](LICENSE). Use it for anything, also for paid work. Keep the license text with the code.

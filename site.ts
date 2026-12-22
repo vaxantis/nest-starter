@@ -1,11 +1,12 @@
 /**
- * The name, the contact details and the words on the main pages.
+ * The name, the colour, the contact details and the words on every main page.
  * Projects are in content/work.ts and articles in content/journal.ts.
- * The colours are in app/globals.css.
  */
 export const site = {
   name: "Nest Starter",
-  description: "A free starter website with seven pages. Swap the words, pick a colour and put it online.",
+  description: "A free website in Next.js with seven pages. Change one file and put it online.",
+  /** The one bright colour. Text on top of it is black, so pick something light or vivid. */
+  accent: "#00D166",
   /** Vercel fills this in by itself. Hosting somewhere else? Put your own address here. */
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -28,12 +29,31 @@ export const site = {
     { label: "About", href: "/about" },
   ],
 
+  /** The home page tells people about this starter. Write your own story here. */
   home: {
-    title: "Your own little heaven online",
-    intro: "Seven pages, any colour you like and not a cent to pay. Swap the words and it’s yours.",
-    services: { title: "What you do", intro: "Three things you’re good at, each in a line or two." },
-    colours: { title: "Pick your colour", intro: "Try one. The whole site changes with it, clouds and all." },
-    work: { title: "Things you’ve made", intro: "Show your best work first. Two good projects beat ten average ones." },
+    title: "Start with a finished website",
+    intro: "Seven pages in Next.js, free to use. Change one file, put it online and get on with your day.",
+    pages: "Every page you need, none you don’t",
+    features: [
+      {
+        title: "Write once, get a page",
+        text: "Add a project or an article to a list. Its page, its link and its place in the sitemap follow.",
+      },
+      { title: "Sharp on every screen", text: "Built for phones first, checked from 320 pixels up to a wide desktop." },
+      { title: "Nothing to sign up for", text: "No accounts, no keys and no database. Copy it and it runs." },
+    ],
+    steps: {
+      title: "Online in three steps",
+      items: [
+        { title: "Copy it", text: "One command puts the whole site on your computer.", code: "npx create-next-app" },
+        { title: "Make it yours", text: "Your name, your words and your colour.", code: "site.ts" },
+        { title: "Put it online", text: "Push it to GitHub and import it on Vercel.", code: "git push" },
+      ],
+    },
+    price: {
+      amount: "€0",
+      text: "Use it for yourself or for a client. Change it, sell what you make with it, keep all the money.",
+    },
   },
 
   services: {
@@ -42,16 +62,19 @@ export const site = {
     items: [
       {
         title: "Your first service",
+        cover: "First",
         text: "Say what people get, in the words they would use themselves.",
         points: ["What’s included", "What they get at the end", "How long it usually takes"],
       },
       {
         title: "Your second service",
+        cover: "Second",
         text: "Two lines is plenty. The details can wait for a conversation.",
         points: ["Who it’s for", "What you need from them", "What happens afterwards"],
       },
       {
         title: "Your third service",
+        cover: "Third",
         text: "Three is usually enough. Only do one thing? Say that instead.",
         points: ["What makes it different", "What it goes well with", "How to get started"],
       },
@@ -91,6 +114,7 @@ export const site = {
 
   about: {
     title: "The people behind the name",
+    cover: "Hello",
     intro: "Open with the story in two or three sentences. How it started, what you do now and who you do it for.",
     values: [
       { title: "Something you believe", text: "A choice you make in your work, even when it takes longer." },

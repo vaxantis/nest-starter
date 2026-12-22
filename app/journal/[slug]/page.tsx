@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ButtonLink } from "@/components/button-link";
 import { PageTop } from "@/components/page-top";
 import { articles, formatDate } from "@/content/journal";
 
@@ -25,22 +25,22 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <PageTop title={article.title} intro={article.summary} />
-      <article className="wrap mt-10">
-        <time dateTime={article.date} className="block text-center text-subtle">
+      <PageTop title={article.title} intro={article.summary}>
+        <time dateTime={article.date} className="mt-6 block text-[15px] text-muted">
           {formatDate(article.date)}
         </time>
-        <div className="prose mt-10">
-          {article.body.map((block) =>
-            typeof block === "string" ? <p key={block}>{block}</p> : <h2 key={block.heading}>{block.heading}</h2>
-          )}
-        </div>
+      </PageTop>
+      <article className="prose px-5 py-16 md:py-24">
+        {article.body.map((block) =>
+          typeof block === "string" ? <p key={block}>{block}</p> : <h2 key={block.heading}>{block.heading}</h2>
+        )}
       </article>
-      <div className="wrap mt-14 text-center">
-        <ButtonLink href="/journal" look="secondary">
-          All articles
-        </ButtonLink>
-      </div>
+      <Link
+        href="/journal"
+        className="block border-t border-line bg-accent px-6 py-12 text-center text-xl font-semibold tracking-[-0.03em] -outline-offset-2 transition-colors hover:bg-ink hover:text-white"
+      >
+        All articles
+      </Link>
     </>
   );
 }

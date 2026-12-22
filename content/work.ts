@@ -1,10 +1,20 @@
+import type { CoverLook } from "@/components/cover";
+
+type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  cover: { word: string; look: CoverLook };
+  story: string[];
+};
+
 /** Your projects. Copy a block to add one. The slug is the end of its web address. */
-export const projects = [
+export const projects: Project[] = [
   {
     slug: "project-one",
     title: "Project one",
     summary: "One line about what it is and who it was for.",
-    seed: 12,
+    cover: { word: "One", look: "accent" },
     story: [
       "Start with the situation. Who came to you, and what did they need? Keep names out of it if you didn’t ask permission.",
       "Then the interesting part: the choice you made that someone else might not have. One good decision, explained well, says more than a list of everything you did.",
@@ -15,17 +25,17 @@ export const projects = [
     slug: "project-two",
     title: "Project two",
     summary: "Mention the result, if you can back it up.",
-    seed: 40,
+    cover: { word: "Two", look: "ink" },
     story: [
       "Not every project needs a long story. Two short paragraphs and good pictures are often enough.",
-      "Replace the artwork above with a photo of the finished work, and people understand it in a second.",
+      "Replace the cover above with a photo of the finished work, and people understand it in a second.",
     ],
   },
   {
     slug: "project-three",
     title: "Project three",
     summary: "Something small you’re proud of works too.",
-    seed: 27,
+    cover: { word: "Three", look: "tint" },
     story: [
       "Side projects and experiments belong here as well. They show what you do when nobody asks you to.",
       "Say why you made it and what you learned.",
@@ -35,7 +45,7 @@ export const projects = [
     slug: "project-four",
     title: "Project four",
     summary: "Just starting out? Show a concept, and say it is one.",
-    seed: 5,
+    cover: { word: "Four", look: "paper" },
     story: [
       "Everyone starts without a portfolio. Pick something you would love to work on and show how you’d approach it.",
       "Be open that it’s your own idea and not a job for a client.",

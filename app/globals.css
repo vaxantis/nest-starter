@@ -3,24 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  /* Stored as RGB channels so Tailwind can apply opacity, for example bg-ink/50. */
+  /* The accent colour is in site.ts. */
   :root {
-    --ink: 10 10 10; /* #0A0A0A text, dark buttons */
-    --muted: 92 92 92; /* #5C5C5C secondary text */
-    --paper: 255 255 255; /* #FFFFFF page */
-    --mist: 250 250 250; /* #FAFAFA quiet panels */
-    --line: 228 228 228; /* #E4E4E4 grid lines */
-    --accent: 255 77 0; /* #FF4D00 the one colour. Text on top of it is always ink. */
-
-    /* Still used by the pages that don't have the new look yet. */
-    --subtle: 107 107 118;
-    --raised: 244 244 245;
-    --stage: 241 241 243;
-    --edge: 212 212 216;
-    --brand: 46 98 240;
-    --brand-hover: 29 78 216;
-    --brand-tint: 238 243 255;
-    --brand-tint-strong: 220 230 253;
+    --ink: #0a0a0a; /* text, dark buttons */
+    --muted: #5c5c5c; /* secondary text */
+    --paper: #ffffff; /* the page */
+    --mist: #fafafa; /* quiet panels */
+    --line: #e4e4e4; /* grid lines */
 
     color-scheme: light;
   }
@@ -32,7 +21,7 @@
   h1,
   h2,
   h3 {
-    @apply font-semibold tracking-[-0.03em];
+    @apply text-balance font-semibold;
   }
 
   :focus-visible {
@@ -41,82 +30,48 @@
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
-  }
-
-  .section {
-    @apply mt-24 md:mt-32;
+  /* The column between the two long lines. */
+  .frame {
+    @apply mx-auto max-w-[1200px] md:border-x md:border-line;
   }
 
   .title-xl {
-    @apply text-balance text-[clamp(2.75rem,6.2vw,5.25rem)] leading-none tracking-[-0.04em];
+    @apply text-[clamp(2.75rem,7.6vw,6rem)] leading-[0.95] tracking-[-0.055em];
   }
 
   .title-lg {
-    @apply text-balance text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.035em];
+    @apply text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.02] tracking-[-0.045em];
   }
 
-  .lede {
-    @apply text-pretty text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed;
+  .title-sm {
+    @apply text-xl tracking-[-0.03em];
   }
 
-  /* Focus rings on the blue sky are white. */
-  .on-sky :focus-visible {
-    @apply outline-white;
+  .button {
+    @apply inline-flex h-12 items-center justify-center rounded-md px-6 font-medium transition-colors;
   }
 
-  /* Makes a whole card clickable through the link in its title. */
-  .card-link::after {
-    @apply absolute inset-0 content-[""];
+  .button-accent {
+    @apply bg-accent text-ink hover:bg-ink hover:text-white;
+  }
+
+  .button-ink {
+    @apply bg-ink text-white hover:bg-ink/80;
+  }
+
+  .button-line {
+    @apply border border-line bg-paper hover:bg-mist;
+  }
+
+  .dots {
+    background: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1px) 0 0 / 16px 16px;
   }
 
   .prose {
-    @apply mx-auto max-w-[40rem] space-y-5 text-lg leading-relaxed text-muted;
+    @apply mx-auto max-w-[40rem] space-y-5 text-lg leading-relaxed text-ink/80;
   }
 
   .prose h2 {
-    @apply pt-6 text-2xl text-ink;
-  }
-
-  /* The shape inside a tile. It turns into place, and turns again when you point at it. */
-  .tile path {
-    transform: rotate(var(--turn));
-    transform-origin: 50px 50px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .tile path {
-      animation: tile-in 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
-      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .drift {
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-
-    .drift-slow {
-      animation: drift 24s ease-in-out infinite alternate-reverse;
-    }
-
-    .tile:hover path,
-    .group:hover .tile path {
-      transform: rotate(calc(var(--turn) + 90deg));
-    }
-  }
-
-  @keyframes tile-in {
-    from {
-      transform: rotate(calc(var(--turn) - 90deg));
-    }
-  }
-
-  @keyframes drift {
-    from {
-      transform: translateX(-20px);
-    }
-    to {
-      transform: translateX(28px);
-    }
+    @apply pt-6 text-2xl tracking-[-0.03em] text-ink;
   }
 }

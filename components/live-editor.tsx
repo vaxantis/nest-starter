@@ -1,20 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { site as config } from "@/site";
 
 type Site = { name: string; title: string; text: string; accent: string };
 
 /** Made-up businesses, to show how different the same site can feel. */
 const examples: Record<string, Site> = {
-  Bakery: { name: "Crumb", title: "Fresh bread, every day", text: "Baked at six, gone by noon.", accent: "#FF4D00" },
-  Studio: { name: "Plot", title: "Houses with good light", text: "Small studio, careful buildings.", accent: "#00B870" },
+  Bakery: { name: "Crumb", title: "Fresh bread, every day", text: "Baked at six, gone by noon.", accent: config.accent },
+  Studio: { name: "Plot", title: "Houses with good light", text: "Small studio, careful buildings.", accent: "#FF7AB8" },
   "Bike shop": { name: "Spoke", title: "We fix what rattles", text: "Walk in, ride out.", accent: "#FFC400" },
-  Pool: { name: "Lane 4", title: "Swim before breakfast", text: "Open from 6:30, warm showers.", accent: "#1F9DFF" },
+  Pool: { name: "Lane 4", title: "Swim before breakfast", text: "Open from 6:30, warm showers.", accent: "#38B6FF" },
 };
 
 const accents = Object.values(examples).map((example) => example.accent);
-
-const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(" ");
 
 /** A small copy of site.ts that you can type in, next to the site it makes. */
 export function LiveEditor() {
@@ -23,7 +22,7 @@ export function LiveEditor() {
 
   function change(next: Partial<Site>) {
     setSite({ ...site, ...next });
-    if (next.accent) document.documentElement.style.setProperty("--accent", channels(next.accent));
+    if (next.accent) document.documentElement.style.setProperty("--accent", next.accent);
   }
 
   return (
