@@ -5,19 +5,22 @@
 @layer base {
   /* Stored as RGB channels so Tailwind can apply opacity, for example bg-ink/50. */
   :root {
-    --ink: 15 15 17; /* #0F0F11 text */
-    --muted: 82 82 91; /* #52525B secondary text */
-    --subtle: 107 107 118; /* #6B6B76 small labels, metadata */
+    --ink: 10 10 10; /* #0A0A0A text, dark buttons */
+    --muted: 92 92 92; /* #5C5C5C secondary text */
     --paper: 255 255 255; /* #FFFFFF page */
-    --mist: 248 248 249; /* #F8F8F9 alternate sections, sidebars */
-    --raised: 244 244 245; /* #F4F4F5 hover backgrounds */
-    --stage: 241 241 243; /* #F1F1F3 plates behind pictures */
-    --line: 234 234 237; /* #EAEAED hairline borders */
-    --edge: 212 212 216; /* #D4D4D8 stronger borders */
-    --brand: 46 98 240; /* #2E62F0 the one accent */
-    --brand-hover: 29 78 216; /* #1D4ED8 */
-    --brand-tint: 238 243 255; /* #EEF3FF */
-    --brand-tint-strong: 220 230 253; /* #DCE6FD */
+    --mist: 250 250 250; /* #FAFAFA quiet panels */
+    --line: 228 228 228; /* #E4E4E4 grid lines */
+    --accent: 255 77 0; /* #FF4D00 the one colour. Text on top of it is always ink. */
+
+    /* Still used by the pages that don't have the new look yet. */
+    --subtle: 107 107 118;
+    --raised: 244 244 245;
+    --stage: 241 241 243;
+    --edge: 212 212 216;
+    --brand: 46 98 240;
+    --brand-hover: 29 78 216;
+    --brand-tint: 238 243 255;
+    --brand-tint-strong: 220 230 253;
 
     color-scheme: light;
   }
@@ -33,7 +36,7 @@
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-brand;
+    @apply outline outline-2 outline-offset-2 outline-ink;
   }
 }
 

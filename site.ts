@@ -11,6 +11,9 @@ export const site = {
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000",
 
+  /** Where people can get the code. */
+  repo: "https://github.com/vaxantis/nest-starter",
+
   contact: {
     email: "hello@example.com",
     phone: "+00 000 00 00 00",

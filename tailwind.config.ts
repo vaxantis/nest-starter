@@ -20,6 +20,7 @@ const config: Config = {
         stage: color("stage"),
         line: color("line"),
         edge: color("edge"),
+        accent: color("accent"),
         brand: {
           DEFAULT: color("brand"),
           hover: color("brand-hover"),
@@ -29,6 +30,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
         control: "12px",

@@ -12,18 +12,20 @@ export function Header() {
 
   return (
     <header
-      className="on-sky absolute inset-x-0 top-0 z-10 text-white"
+      className="sticky top-0 z-20 border-b border-line bg-paper"
       onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
     >
-      <div className="wrap grid grid-cols-[1fr_auto] items-center py-4 md:grid-cols-[1fr_auto_1fr] md:py-6">
+      <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:border-x md:border-line md:px-8">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex h-11 items-center gap-2.5 justify-self-start text-lg font-semibold tracking-[-0.02em]"
+          className="flex h-11 items-center gap-2.5 justify-self-start font-semibold tracking-[-0.02em]"
         >
-          <svg aria-hidden="true" viewBox="0 0 100 100" className="size-7 fill-white">
-            <path d="M0 0A100 100 0 0 1 100 100A100 100 0 0 1 0 0Z" />
-          </svg>
+          <span aria-hidden="true" className="grid size-6 grid-cols-2 grid-rows-2">
+            <span className="bg-ink" />
+            <span className="bg-accent" />
+            <span className="col-span-2 bg-ink" />
+          </span>
           {site.name}
         </Link>
 
@@ -33,7 +35,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={current(item.href)}
-              className="flex h-11 items-center rounded-control px-3 underline-offset-8 hover:underline aria-[current]:underline lg:px-4"
+              className="flex h-11 items-center rounded-md px-3 text-[15px] text-muted transition-colors hover:text-ink aria-[current]:text-ink"
             >
               {item.label}
             </Link>
@@ -42,7 +44,7 @@ export function Header() {
 
         <Link
           href="/contact"
-          className="flex h-11 items-center justify-self-end rounded-control bg-white px-5 font-medium text-ink transition-colors hover:bg-brand-tint max-md:hidden"
+          className="flex h-9 items-center justify-self-end rounded-md bg-ink px-4 text-[15px] font-medium text-white hover:bg-ink/85 max-md:hidden"
         >
           Contact
         </Link>
@@ -52,20 +54,20 @@ export function Header() {
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen(!open)}
-          className="h-11 rounded-control bg-white px-5 font-medium text-ink md:hidden"
+          className="h-11 rounded-md border border-line px-4 font-medium md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
       </div>
 
-      <nav id="menu" aria-label="Menu" hidden={!open} className="mx-5 rounded-card bg-white p-3 text-center text-ink md:hidden">
+      <nav id="menu" aria-label="Menu" hidden={!open} className="absolute inset-x-0 border-y border-line bg-paper md:hidden">
         {[...site.nav, { label: "Contact", href: "/contact" }].map((item) => (
           <Link
             key={item.href}
             href={item.href}
             aria-current={current(item.href)}
             onClick={() => setOpen(false)}
-            className="block rounded-control py-3 text-xl font-medium aria-[current]:bg-brand-tint"
+            className="block border-b border-line px-5 py-4 text-center text-lg font-medium last:border-0 aria-[current]:bg-mist"
           >
             {item.label}
           </Link>
