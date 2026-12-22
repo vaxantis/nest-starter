@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Stored as RGB channels so Tailwind can apply opacity, for example bg-ink/50. */
+  :root {
+    --ink: 15 15 17; /* #0F0F11 text */
+    --muted: 82 82 91; /* #52525B secondary text */
+    --subtle: 107 107 118; /* #6B6B76 small labels, metadata */
+    --paper: 255 255 255; /* #FFFFFF page */
+    --mist: 248 248 249; /* #F8F8F9 alternate sections, sidebars */
+    --raised: 244 244 245; /* #F4F4F5 hover backgrounds */
+    --stage: 241 241 243; /* #F1F1F3 plates behind pictures */
+    --line: 234 234 237; /* #EAEAED hairline borders */
+    --edge: 212 212 216; /* #D4D4D8 stronger borders */
+    --brand: 46 98 240; /* #2E62F0 the one accent */
+    --brand-hover: 29 78 216; /* #1D4ED8 */
+    --brand-tint: 238 243 255; /* #EEF3FF */
+    --brand-tint-strong: 220 230 253; /* #DCE6FD */
+
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper font-sans text-base text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.03em];
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand;
+  }
+}

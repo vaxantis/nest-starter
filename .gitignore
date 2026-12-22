@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data (embedded database, uploads)
+.data/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# tools
+.vercel/
+coverage/
+npm-debug.log*
+.DS_Store
