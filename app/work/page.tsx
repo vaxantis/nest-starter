@@ -6,7 +6,7 @@ import { PageTop } from "@/components/page-top";
 import { projects } from "@/content/work";
 import { site } from "@/site";
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = { title: "Work", description: site.work.intro };
 
 export default function WorkPage() {
   return (

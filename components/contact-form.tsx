@@ -10,7 +10,7 @@ export function ContactForm() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const subject = encodeURIComponent(`Hello from ${data.get("name")}`);
-    const body = encodeURIComponent(String(data.get("message")));
+    const body = encodeURIComponent(String(data.get("message")).replace(/\r?\n/g, "\r\n"));
     window.location.href = `mailto:${site.contact.email}?subject=${subject}&body=${body}`;
   }
 

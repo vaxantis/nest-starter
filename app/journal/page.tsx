@@ -5,7 +5,7 @@ import { PageTop } from "@/components/page-top";
 import { articles, formatDate } from "@/content/journal";
 import { site } from "@/site";
 
-export const metadata: Metadata = { title: "Journal" };
+export const metadata: Metadata = { title: "Journal", description: site.journal.intro };
 
 export default function JournalPage() {
   return (

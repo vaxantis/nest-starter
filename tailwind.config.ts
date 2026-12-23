@@ -5,6 +5,8 @@ const color = (name: string) => `color-mix(in srgb, var(--${name}) calc(<alpha-v
 
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  /** No hover colours that stick after a tap on a phone. */
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

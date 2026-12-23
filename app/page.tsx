@@ -13,21 +13,16 @@ export default function HomePage() {
     <>
       <section className="px-5 pb-16 pt-20 text-center md:px-8 md:pt-28">
         <h1 className="title-xl mx-auto max-w-[13ch]">{title}</h1>
-        <p className="mx-auto mt-6 max-w-[34rem] text-balance text-lg text-muted md:text-xl">
-          {intro}
-        </p>
+        <p className="mx-auto mt-6 max-w-[34rem] text-balance text-lg text-muted md:text-xl">{intro}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a
-            href={site.repo}
-            className="button button-accent"
-          >
+          <a href={site.repo} className="button button-accent">
             Get the code
           </a>
           <CopyCommand command={`npx create-next-app -e ${site.repo}`} />
         </div>
       </section>
 
-      <section aria-label="Try it" className="border-t border-line dots px-4 pb-14 pt-8 md:px-8 md:pb-20">
+      <section aria-label="Try it" className="dots border-t border-line px-4 pb-14 pt-8 md:px-8 md:pb-20">
         <LiveEditor />
       </section>
 
@@ -38,7 +33,7 @@ export default function HomePage() {
             {pages.map((page) => (
               <li key={page.href} className="max-sm:last:col-span-2 max-sm:last:mx-auto max-sm:last:w-[calc(50%-0.5rem)]">
                 <Link href={page.href} className="group block text-[15px] font-medium">
-                  <PageThumb name={page.label} />
+                  <PageThumb href={page.href} />
                   <span className="mt-3 block">{page.label}</span>
                 </Link>
               </li>
@@ -46,7 +41,7 @@ export default function HomePage() {
           </ul>
         </div>
 
-        <div className="grid border-t border-line text-center max-lg:divide-y lg:grid-cols-3 lg:divide-x divide-line">
+        <div className="grid border-t border-line divide-line text-center max-lg:divide-y lg:grid-cols-3 lg:divide-x">
           <Feature {...features[0]}>
             <div className="w-full max-w-[17rem] font-mono text-[13px]">
               <div className="rounded-md bg-ink px-4 py-3 text-white">slug: &quot;first-loaf&quot;</div>
@@ -75,7 +70,7 @@ export default function HomePage() {
           <Feature {...features[2]}>
             <ul className="space-y-2 text-2xl font-medium tracking-[-0.03em]">
               {["Database", "API keys", "Monthly bill"].map((item) => (
-                <li key={item} className="text-ink">
+                <li key={item}>
                   <s className="decoration-accent decoration-2">{item}</s>
                 </li>
               ))}
@@ -93,15 +88,13 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <section className="border-t border-line bg-accent px-5 py-20 text-center text-ink md:px-8 md:py-28">
-        <p className="text-[clamp(7rem,22vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]">{price.amount}</p>
-        <h2 className="mx-auto mt-8 max-w-[30rem] text-balance text-xl font-medium md:text-2xl">
-          {price.text}
-        </h2>
-        <a
-          href={site.repo}
-          className="button mt-8 bg-ink text-white hover:bg-white hover:text-ink"
-        >
+      <section className="border-t border-line bg-accent px-5 py-20 text-center md:px-8 md:py-28">
+        <p className="text-[clamp(7rem,22vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]">
+          {/* The padding makes up for the tight letters, so the price sits exactly in the middle. */}
+          <span className="pr-[0.07em]">{price.amount}</span>
+        </p>
+        <h2 className="mx-auto mt-8 max-w-[30rem] text-balance text-xl font-medium md:text-2xl">{price.text}</h2>
+        <a href={site.repo} className="button mt-8 bg-ink text-white hover:bg-white hover:text-ink">
           Get the code
         </a>
       </section>
@@ -129,7 +122,7 @@ function Step({ n, title, text, code }: { n: number; title: string; text: string
       <span aria-hidden="true" className="mx-auto flex size-9 items-center justify-center rounded-md bg-accent font-semibold">
         {n}
       </span>
-      <h3 className="mt-4 title-sm">{title}</h3>
+      <h3 className="title-sm mt-4">{title}</h3>
       <p className="mx-auto mt-2 max-w-[20rem] text-balance text-muted">{text}</p>
       <code className="mt-4 inline-block rounded-md border border-line bg-mist px-3 py-1.5 text-sm">{code}</code>
     </li>

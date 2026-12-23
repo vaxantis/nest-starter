@@ -4,7 +4,7 @@ import { Invite } from "@/components/invite";
 import { PageTop } from "@/components/page-top";
 import { site } from "@/site";
 
-export const metadata: Metadata = { title: "Pricing" };
+export const metadata: Metadata = { title: "Pricing", description: site.pricing.intro };
 
 export default function PricingPage() {
   const { title, intro, plans, questions } = site.pricing;

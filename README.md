@@ -11,9 +11,12 @@ every article also gets its own page.
 You need Node.js 22 or newer.
 
 ```bash
-npm install
+npx create-next-app -e https://github.com/vaxantis/nest-starter my-website
+cd my-website
 npm run dev
 ```
+
+Cloned the repository instead? Run `npm install` first.
 
 Open http://localhost:3000.
 

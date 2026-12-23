@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website" },
+  alternates: { canonical: "./" },
+  openGraph: { siteName: site.name, type: "website", url: "./" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="content" className="frame w-full flex-1">
+        <main id="content" tabIndex={-1} className="frame w-full flex-1 outline-none">
           {children}
         </main>
         <Footer />

@@ -12,6 +12,7 @@
     --line: #e4e4e4; /* grid lines */
 
     color-scheme: light;
+    scroll-padding-top: 5rem; /* room for the header that stays on top */
   }
 
   body {

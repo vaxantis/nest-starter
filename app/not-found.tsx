@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Cover } from "@/components/cover";
 import { PageTop } from "@/components/page-top";
+
+export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null } };
 
 export default function NotFound() {
   return (

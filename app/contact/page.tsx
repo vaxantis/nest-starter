@@ -3,9 +3,9 @@ import { ContactForm } from "@/components/contact-form";
 import { PageTop } from "@/components/page-top";
 import { site } from "@/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", description: site.contactPage.intro };
 
-const link = "block py-2 text-xl font-semibold tracking-[-0.03em] decoration-accent decoration-4 underline-offset-4 hover:underline";
+const link = "block break-words py-2 text-xl font-semibold tracking-[-0.03em] decoration-accent decoration-4 underline-offset-4 hover:underline";
 
 export default function ContactPage() {
   const { email, phone, address } = site.contact;

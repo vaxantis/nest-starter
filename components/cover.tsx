@@ -15,8 +15,8 @@ export function Cover({ word, look, className = "aspect-[3/2]" }: CoverProps) {
     <div aria-hidden="true" className={`relative ${looks[look]} ${className}`}>
       <div className="absolute inset-0 overflow-hidden [container-type:size]">
         <span
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[26%] whitespace-nowrap font-bold leading-none tracking-[-0.07em]"
-          style={{ fontSize: `min(${Math.round(140 / word.length)}cqw, 105cqh)` }}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[26%] whitespace-nowrap pr-[0.07em] font-bold leading-none tracking-[-0.07em]"
+          style={{ fontSize: `min(${Math.round(140 / Math.max(3, word.length))}cqw, 105cqh)` }}
         >
           {word}
         </span>

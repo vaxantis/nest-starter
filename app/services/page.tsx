@@ -4,7 +4,7 @@ import { Invite } from "@/components/invite";
 import { PageTop } from "@/components/page-top";
 import { site } from "@/site";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = { title: "Services", description: site.services.intro };
 
 const looks: CoverLook[] = ["accent", "ink", "tint"];
 

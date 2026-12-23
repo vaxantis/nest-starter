@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
+  const code = useRef<HTMLElement>(null);
 
   async function copy() {
     try {
@@ -11,13 +12,14 @@ export function CopyCommand({ command }: { command: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // The command stays on screen, so it can still be selected by hand.
+      // No access to the clipboard: select the command, so one key press copies it.
+      if (code.current) window.getSelection()?.selectAllChildren(code.current);
     }
   }
 
   return (
     <div className="flex h-12 max-w-full items-center rounded-md border border-line bg-paper pl-4 font-mono text-sm">
-      <code className="overflow-x-auto whitespace-nowrap">{command}</code>
+      <code ref={code} tabIndex={0} className="-outline-offset-2 overflow-x-auto whitespace-nowrap">{command}</code>
       <button
         type="button"
         onClick={copy}

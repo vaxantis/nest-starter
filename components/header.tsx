@@ -2,18 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { site } from "@/site";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+
+  function closeOnEscape(event: React.KeyboardEvent) {
+    if (event.key !== "Escape" || !open) return;
+    setOpen(false);
+    button.current?.focus();
+  }
 
   return (
     <header
       className="sticky top-0 z-20 border-b border-line bg-paper"
-      onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
+      onKeyDown={closeOnEscape}
     >
       <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:border-x md:border-line md:px-8">
         <Link
@@ -50,6 +57,7 @@ export function Header() {
         </Link>
 
         <button
+          ref={button}
           type="button"
           aria-expanded={open}
           aria-controls="menu"
@@ -60,14 +68,14 @@ export function Header() {
         </button>
       </div>
 
-      <nav id="menu" aria-label="Menu" hidden={!open} className="absolute inset-x-0 border-y border-line bg-paper md:hidden">
+      <nav id="menu" aria-label="Menu" hidden={!open} className="absolute inset-x-0 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-paper md:hidden">
         {[...site.nav, { label: "Contact", href: "/contact" }].map((item) => (
           <Link
             key={item.href}
             href={item.href}
             aria-current={current(item.href)}
             onClick={() => setOpen(false)}
-            className="block border-b border-line px-5 py-4 text-center text-lg font-medium last:border-0 aria-[current]:bg-mist"
+            className="block border-b border-line px-5 py-4 text-center text-lg font-medium -outline-offset-2 last:border-0 aria-[current]:bg-mist"
           >
             {item.label}
           </Link>
